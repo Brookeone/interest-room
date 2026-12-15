@@ -204,6 +204,17 @@ body{background-color:#f8efe0;background-image:radial-gradient(#ead9bb 1.2px,tra
 .back-btn{margin-top:1.1rem;background:none;border:none;color:var(--ink-faint);font-size:13px;cursor:pointer;padding:0;font-family:inherit}
 .back-btn:hover{color:var(--rose)}
 .back-btn:disabled{opacity:.4;cursor:default}
+.intro-body p.who{font-family:inherit;font-size:13px;color:var(--ink-faint);margin-top:1rem;line-height:1.7}
+.q-who{font-size:12px;color:var(--ink-faint);margin:-.35rem 0 1rem;line-height:1.6}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem}
+.nav-btn{background:none;border:1.5px dashed #dcc6a2;border-radius:100px;padding:.5rem 1.1rem;font-size:13px;color:var(--ink-soft);cursor:pointer;font-family:inherit}
+.nav-btn.next{background:var(--rose);border:1.5px solid var(--rose);color:#fff;padding:.5rem 1.35rem}
+.q-notice{min-height:1.2em;margin-top:.9rem;font-size:12.5px;color:var(--rose);text-align:center}
+.opt:hover{background:rgba(255,255,255,.55);border-color:var(--rose)}
+.opt.selected,.opt.selected:hover{position:relative;padding-right:2.4rem;background:#fbe0d6;border:1.5px solid var(--rose)}
+.opt.selected::after{content:"✓";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--rose);font-weight:700}
+@media(hover:none){.opt:not(.selected):hover{border-color:#dcc6a2}}
+@media(hover:hover){.nav-btn:hover{border-color:var(--rose);color:var(--rose)}.nav-btn.next:hover{color:#fff;filter:brightness(.95)}}
 </style>
 </head>
 <body>
@@ -233,6 +244,7 @@ body{background-color:#f8efe0;background-image:radial-gradient(#ead9bb 1.2px,tra
     <h1 class="intro-title">你需要听到<br>哪<em>一句话</em></h1>
     <div class="intro-body">
       <p>我们都想被靠近，又都怕靠得太近。</p>
+      <p class="who">题目里的「ta」，是你在亲密关系中最在意的那个人。伴侣优先；没有的话，就想一个最亲密的挚友。</p>
     </div>
     <div class="intro-meta">
       <div class="meta-item"><strong>14</strong>道题</div>
@@ -253,9 +265,11 @@ body{background-color:#f8efe0;background-image:radial-gradient(#ead9bb 1.2px,tra
     </div>
     <div class="q-card">
       <div class="q-phase" id="q-phase"></div>
+      <div class="q-who">题中的「ta」= 你在亲密关系里最在意的那个人（伴侣优先；没有就想最亲密的挚友）</div>
       <div class="q-text" id="q-text"></div>
       <div id="opts-wrap" class="opts"></div>
-      <button class="back-btn" id="back-btn" onclick="goBack()">← 返回上一题</button>
+      <div class="q-notice" id="q-notice"></div>
+      <div class="q-nav"><button class="nav-btn" id="back-btn" onclick="go(-1)">← 上一题</button><button class="nav-btn next" id="next-btn" onclick="go(1)">下一题 →</button></div>
     </div>
   </div>
 
@@ -279,56 +293,56 @@ body{background-color:#f8efe0;background-image:radial-gradient(#ead9bb 1.2px,tra
 <script>
 const _T=["SE","AN","AV","FA","FW"];
 const _Q1=[
-["约好的事，对方临时说要改期，你第一反应是？",["问问原因，再看什么时候重新约合适","心里一沉，忍不住想是不是他不太想见我","没什么，正好多出一段自己的时间","有点失落，又隐隐松了口气，说不清自己想不想见","马上说「没关系你忙」，还问要不要我帮忙调整"]],
-["刚吵完架，两个人都不说话，你更像是？",["等彼此平静些，再把没说完的话说清楚","坐立不安，想马上和好，一直留意对方有没有动静","想一个人待着，暂时不想再提这件事","想去和好，又怕一开口再吵起来，结果谁都没动","先道歉，不管谁对谁错，只想让气氛快点好起来"]],
-["亲近的人好几天回消息都很慢，你多半会？",["想他可能在忙，有事他会说，我先过自己的","脑子里开始编各种原因，忍不住一遍遍看手机","没太在意，我自己也不需要时刻保持联系","想问问他，又怕显得太黏，消息写了又删","先反省是不是自己哪里做得不好，想着多关心他一点"]],
-["对方说「我最近想一个人待着」，你心里更接近？",["好，我留时间给他，也让他知道我随时都在","是不是我做错了什么，他是不是想疏远我","我懂，我也常常这样，这很正常","能理解他，又担心这是离开的前兆，却不敢问","嘴上说没问题，心里在想还能为他做点什么"]],
-["你有件很在意的事，想对亲近的人说，你通常？",["挑个合适的时机，直接把想法说出来","说了，但会一直确认对方有没有不高兴、有没有嫌我烦","多半自己消化，觉得说了也改变不了什么","话到嘴边咽回去，憋久了又可能一下子全冒出来","先把自己的事放一放，觉得别给对方添麻烦"]],
-["关系越来越亲近的时候，你的感受是？",["踏实，也享受，同时各自还有自己的生活","很满足，但越好越怕哪天会失去","有点喘不过气，想悄悄拉开一点距离","一边想再靠近，一边又在提防会不会被伤到","想把对方照顾得更好，才觉得自己配得上这份亲近"]],
-["状态很差、需要支持的时候，你会？",["告诉信得过的人，说清楚自己需要什么","希望对方主动发现我不对劲，并马上来陪我","先自己扛过去，不想让人看到我狼狈的样子","很想有人陪，可真有人靠近时又想躲开","还是先顾着别人，把自己的低落藏起来"]],
-["下面哪一种，最让你在关系里不安？",["该说的话一直没说开，彼此在猜","被冷落、被忽视，觉得他不再在乎我","被控制、被要求交出太多自己","好不容易靠近了，却又被推开或抛下","让对方失望，被觉得我不够好"]]
+["约好见面，ta临时说要改期，你第一反应是？",["有点失望，先问问原因，再约一个都合适的时间","又急又气，忍不住追问：「你是不是不想见我？」","无所谓，改就改，正好做自己的事","一会儿气ta，一会儿又怪自己太计较，越想越乱，最后什么都没说","马上说「没关系你忙」，把失望咽下去，还问要不要我帮忙调整"]],
+["吵完架，两个人都不说话，你更像是？",["等彼此平静一些，再把没说完的事心平气和说清楚","受不了这份沉默，不停找ta说话，非要马上和好","冷下来，想一个人待着，这事先别再提了","想去和好，又怕一开口再吵起来，结果谁都没动，自己越来越乱","先开口道歉，哪怕觉得自己没错，只想让ta别再生气"]],
+["ta忘了一个对你很重要的日子，你会？",["难过，但直接告诉ta：这天对我很重要，希望你记得","又委屈又生气，当场质问：「连这个都能忘，你到底在不在乎我？」","没什么，我本来就不太在意这些形式","很失望却不说，暗暗等ta想起来；一会儿又觉得是自己要求太多","笑着说「没事没事」，转头还安慰ta别自责"]],
+["ta对你说「我最近想一个人静静」，你心里更接近？",["好，我给ta留出空间，也说一句：想聊随时找我","心里一紧：是不是我做错了什么？忍不住追着问ta到底怎么了","我懂，我自己也常常需要这样","嘴上说好，心里担心ta要疏远我，既想问又不敢问","说「没问题」，然后琢磨还能为ta做点什么，让ta好受些"]],
+["你有件很在意的事，想对ta说，你通常？",["挑个双方都轻松的时间，把想法直接说出来","说了，但说完一直盯着ta的反应，生怕ta觉得我烦","算了，说了也改变不了什么，自己消化就好","话到嘴边咽回去，憋久了某一刻又一下子全爆出来","还是不说了，别给ta添麻烦，我再忍忍"]],
+["和ta越来越亲密的时候，你的感受是？",["踏实又开心，同时各自还有自己的生活","很满足，可越好越害怕，总担心哪天会失去","有点喘不过气，想悄悄拉开一点距离","想更靠近，又忍不住提防：会不会靠近了就被伤到","想把ta照顾得更好，觉得自己得再努力才配得上这份好"]],
+["你状态很差、特别需要支持的时候，你会？",["告诉信得过的人，我现在需要什么","希望ta一眼看出我不对劲，马上放下手里的事来陪我","先自己扛过去，不想让ta看到我狼狈的样子","很想有人陪，可ta真靠近时，我又想躲开","还是先顾着ta的感受，把自己的难受藏起来"]],
+["下面哪一种，最让你在关系里不安？",["该说的话一直没说开，彼此都在猜","被冷落、被忽视，觉得ta不再在乎我","被控制，被要求交出太多自己","好不容易靠近了，却又被推开、被抛下","让ta失望，被觉得我不够好"]]
 ];
 const Q1=_Q1.map(([text,o])=>({text,opts:o.map((t,i)=>({text:t,type:_T[i]}))}));
 const _Q2={
 SE:["和我一起","相信我",[
-["遇到一件难办的事，你更希望对方？",["和你坐下来，一起想办法","说一句「这事你拿主意，我信你」，然后放手"]],
-["你做了个重要决定，哪种反应更让你暖？",["「那我们一起来」","「你想好了，我支持」"]],
-["一个空闲的周末，你更想要？",["两个人一起做点什么，哪怕只是散步","各做各的，但知道彼此心里有对方"]],
-["你状态低落时，更需要？",["有人在身边陪着，不用多说","有人不追问，相信你会自己缓过来"]],
-["对方做什么，让你觉得被尊重？",["参与你的生活，愿意了解细节","不查岗不盘问，默认你说的是真的"]],
-["听到哪句话，你更踏实？",["「不管怎样，我们一起面对」","「我信你，你按自己的想法来就好」"]]
+["生活里遇到一个大麻烦，你希望ta怎么做？",["放下手里的事，坐下来和我一起一条条梳理","别插手，只说一句「你肯定行，需要我再说」"]],
+["你准备做一个大决定，比如换工作或搬家，哪种反应更让你暖？",["「来，我们一起把利弊过一遍」","「你想好了就去做，我信你」"]],
+["难得的空闲周末，你更想要？",["和ta一起出门，或一起做顿饭，哪怕什么都不干","各忙各的，晚上见面聊聊各自的一天"]],
+["你情绪低落的时候，更需要？",["ta陪在身边，哪怕不说话","ta给我时间，不追着问，相信我会自己调整好"]],
+["哪种做法，更让你觉得被尊重？",["愿意参与我的事，主动了解细节","不查岗不盘问，我说什么ta都当真"]],
+["哪个瞬间，让你觉得「这段关系稳了」？",["遇到事时，ta第一反应是「我们来想办法」","我做了个让ta意外的决定，ta没质疑，只说「我支持」"]]
 ]],
 AN:["抱抱我","选择我",[
-["你不安的时候，最能安抚你的是？",["被抱住，什么都不说","听到对方明确地说「我在乎你，没有别人」"]],
-["吵架和好之后，你最需要？",["一个拥抱，感受到他还在","一句「我不会因为这个走」"]],
-["看到对方和别人聊得很开心，你更需要？",["他回头碰碰你，拉住你的手","他告诉你「跟你在一起才是我想要的」"]],
-["下面哪种感觉更让你难受？",["感觉不到对方的温度和存在","不确定自己在对方心里排第几"]],
-["哪种方式更能安抚你？",["身体上的靠近","清楚的语言承诺"]],
-["深夜不安睡不着，你更想要？",["被抱着慢慢睡着","收到一条「我选你，别多想」的消息"]]
+["半夜你突然很不安，你最想要？",["马上被ta抱进怀里，什么都不用说","听ta认真说一句：「我在乎你，我选的就是你」"]],
+["吵完架和好的时候，你先要什么？",["一个很紧的拥抱，确认ta还在","ta说清楚：「我不会因为这件事离开你」"]],
+["看到ta和别人聊得很投入，你更需要？",["ta回头拉住我的手，靠近我","ta之后明确说：「我想和你在一起，别的都无所谓」"]],
+["下面哪种感觉，更让你难受？",["感觉不到ta的温度，像隔着一层","不确定自己在ta心里排第几"]],
+["哪一种，更能让你平静下来？",["ta回家第一件事，是先抱我一下","ta发来一段话：「别多想，你对我很重要」"]],
+["你的安全感，更多来自？",["身体的靠近：牵手、拥抱、靠着坐","清楚的承诺：说出口、写下来的那种"]]
 ]],
 AV:["给我空间","慢慢来",[
-["感到压力时，你更需要？",["对方暂时退开，别来找我","对方别催我，等我准备好"]],
-["最让你窒息的是？",["对方随时要我回应、要我报备","对方急着要我表态、确定关系"]],
-["你不想聊某件事，希望对方？",["先放着，别追问","别设期限，等我想说时再说"]],
-["对方做什么，会让你想靠近一点？",["给我独处的时间，不盯着我","不催进度，让亲密自然发生"]],
-["你更怕哪一种？",["生活被过度占据，没有自己的时间","关系推进太快，我来不及适应"]],
-["对方说哪句话，你会更放松？",["「你忙你的，我不打扰」","「不急，我们按你的节奏来」"]]
+["感到压力的时候，你更希望ta？",["暂时退开，别来找我，也别问我在干嘛","别催我做决定，等我想清楚再回应"]],
+["下面哪一种，更让你窒息？",["随时要回消息、要报备行程","急着要我表态、确定关系、见家人"]],
+["有件事你暂时不想聊，你希望ta？",["先别追问，让我一个人待着","别设期限逼我，我想说的时候自然会说"]],
+["哪种ta，会让你更想靠近？",["有自己的生活，不黏着我","不逼进度，让亲密一点点自然发生"]],
+["你更怕哪一种？",["自己的时间和空间被一点点占满","关系推进得太快，我还没准备好就被推着走"]],
+["听到哪句话，你会松一口气？",["「你忙你的，不用跟我报备」","「不急，按你的节奏来」"]]
 ]],
 FA:["我在这里","靠近我",[
-["你最希望对方怎样？",["稳稳待在原地，我退开了他也不走","主动向我伸手，让我知道可以靠近"]],
-["你退缩之后，哪种反应让你想回来？",["他没消失，也没追着我","他轻轻说「门还开着，你想来就来」"]],
-["你更怕哪一种？",["我忽冷忽热，对方终于不等了","我想靠近，却不知道会不会被接住"]],
-["你更希望听到哪句话？",["「我哪儿也不去」","「你想靠近的时候，我随时欢迎」"]],
-["你难过的时候，更需要？",["别问，别走，在附近就好","轻轻问我一句，要不要过来"]],
-["哪个时刻让你最孤独？",["我推开了对方，他真的走了","我想靠近，却觉得自己不被欢迎"]]
+["你想退缩的时候，最希望ta？",["待在原地不走，也别追着我","主动伸出手，但由我决定要不要握"]],
+["争执后你把ta推开了，哪种反应让你想回来？",["ta没消失，隔一会儿发来一句「我在，不急」","ta走过来说：「你愿意的时候，随时可以靠近我」"]],
+["你更怕哪一种？",["我忽冷忽热，ta终于不再等我了","我很想靠近，却不知道ta是不是真的欢迎"]],
+["你更想听到哪一句？",["「我哪儿也不去」","「你想靠近的时候，我随时欢迎」"]],
+["你很难过，又不知道怎么开口，你希望ta？",["安静待在同一个空间做自己的事，让我知道ta在","主动坐过来，轻轻问一句「要不要靠一会儿」"]],
+["凌晨你突然很想念ta，又怕打扰，你更希望？",["知道ta一直在，随时找得到就好","ta这时候主动发来一句：「想你了，要不要聊聊」"]]
 ]],
 FW:["我认可你","你可以做自己",[
-["哪句话最让你放松？",["「你已经做得很好了，我看到了」","「你不用表现，现在的你就可以」"]],
-["你最累的时候是？",["付出了很多，却没人说一句认可","一直扮演别人期待的样子，忘了自己想要什么"]],
-["你最想被看见的是？",["你的努力和付出","你藏起来的真实想法和脾气"]],
-["什么让你觉得被接纳？",["他明确肯定你这个人","你什么都没做的时候，他依然喜欢你"]],
+["你为一件事忙了很久，做完后最想听到？",["「你做得真的很好，我都看在眼里」","「累了就别硬撑了，你不用那么完美」"]],
+["你最累的时候，通常是因为？",["付出了很多，却没人说一句认可","一直扮演别人期待的样子，忘了自己想要什么"]],
+["你最想被看见的是？",["你的努力和付出","你藏起来的脾气、软弱和真实想法"]],
+["什么会让你觉得被接纳？",["ta明确说出对我这个人的肯定","我什么都没做、状态很糟的时候，ta依然喜欢我"]],
 ["你最怕暴露什么？",["我其实没那么能干、没那么体贴","我真实的样子，可能没人喜欢"]],
-["哪种关系更让你安心？",["对方会说出他对我的欣赏","在他面前，我不用演"]]
+["哪种关系，让你更安心？",["ta会说出对我的欣赏，让我知道自己的价值","在ta面前，我不用演，也不用时时顾着ta的情绪"]]
 ]]
 };
 const Q2={};
@@ -344,24 +358,24 @@ const TYPES = {
 
 const WORDS = {
   SE:{
-    "和我一起":{trigger:"你更渴望的是真实的并肩，而不只是被支持或被信任。你需要的不是旁观者，而是同行者。",deep:"「和我一起」打开的是一扇门——你不是一个人在撑。这句话不需要对方强大，只需要他<strong>真实地在场</strong>，和你站在同一侧。",hear:"不需要说很多，真实地「在」就够了。出现本身，就是最有力的回应。"},
+    "和我一起":{trigger:"你更渴望的是真实的并肩，而不只是被支持或被信任。你需要的不是旁观者，而是同行者。",deep:"「和我一起」打开的是一扇门——你不是一个人在撑。这句话不需要对方强大，只需要ta<strong>真实地在场</strong>，和你站在同一侧。",hear:"不需要说很多，真实地「在」就够了。出现本身，就是最有力的回应。"},
     "相信我":{trigger:"你更看重被信任、被尊重自主性，胜过被陪伴。你需要的不是有人替你，而是有人相信你。",deep:"被信任对你来说是一种深层的尊重信号。「相信我」说的是：<strong>我看见你是一个完整的人</strong>，我不需要用怀疑来保护自己。",hear:"说出这句话之后，用一致的行为去兑现它。信任是累积的，不是宣告一次就永久生效的。"}
   },
   AN:{
-    "抱抱我":{trigger:"当你感到不安，语言有时太慢——你需要的是一个直达神经的安抚信号，而不是解释。",deep:"被拥抱对你来说不只是一个动作，而是一种<strong>具体的存在确认</strong>。它绕过了所有分析，直接告诉你的身体：现在是安全的，他还在。",hear:"拥抱要真实、完整，不要敷衍。一个心不在焉的拥抱，比没有更让你不安。"},
-    "选择我":{trigger:"你最深的不安，是不知道自己在对方心里是不是唯一的、不可替代的。你需要的是明确的宣示。",deep:"「选择我」不是要求你是最好的——而是需要知道，<strong>在有选择的情况下，他选了你</strong>。这个主动性本身，就是答案。",hear:"不要用「当然啊」来回应。认真地、清晰地说出来：我选择你。"}
+    "抱抱我":{trigger:"当你感到不安，语言有时太慢——你需要的是一个直达神经的安抚信号，而不是解释。",deep:"被拥抱对你来说不只是一个动作，而是一种<strong>具体的存在确认</strong>。它绕过了所有分析，直接告诉你的身体：现在是安全的，ta还在。",hear:"拥抱要真实、完整，不要敷衍。一个心不在焉的拥抱，比没有更让你不安。"},
+    "选择我":{trigger:"你最深的不安，是不知道自己在对方心里是不是唯一的、不可替代的。你需要的是明确的宣示。",deep:"「选择我」不是要求你是最好的——而是需要知道，<strong>在有选择的情况下，ta选了你</strong>。这个主动性本身，就是答案。",hear:"不要用「当然啊」来回应。认真地、清晰地说出来：我选择你。"}
   },
   AV:{
-    "给我空间":{trigger:"当关系靠得太近，你最先感受到的是窒息，而不是温暖。你需要对方退后，才能找回自己。",deep:"「给我空间」的潜台词不是「我不想要你」，而是<strong>「我需要先找回我自己，才能回到这段关系」</strong>。距离是你的呼吸方式。",hear:"给出空间后，不要用沉默来惩罚他。空间之后的温柔在场，是他真正需要的。"},
-    "慢慢来":{trigger:"比起被推走，「被催促靠近」更让你不舒服。你需要的是被允许用自己的节奏存在。",deep:"「慢慢来」解除了一个隐性压力：必须立刻回应、立刻亲密、立刻表态。被允许慢下来，他<strong>反而更有可能真的靠近</strong>。",hear:"说了「慢慢来」就真的慢下来。言行一致，是他判断关系是否安全的标准。"}
+    "给我空间":{trigger:"当关系靠得太近，你最先感受到的是窒息，而不是温暖。你需要对方退后，才能找回自己。",deep:"「给我空间」的潜台词不是「我不想要你」，而是<strong>「我需要先找回我自己，才能回到这段关系」</strong>。距离是你的呼吸方式。",hear:"给出空间后，不要用沉默来惩罚ta。空间之后的温柔在场，是ta真正需要的。"},
+    "慢慢来":{trigger:"比起被推走，「被催促靠近」更让你不舒服。你需要的是被允许用自己的节奏存在。",deep:"「慢慢来」解除了一个隐性压力：必须立刻回应、立刻亲密、立刻表态。被允许慢下来，ta<strong>反而更有可能真的靠近</strong>。",hear:"说了「慢慢来」就真的慢下来。言行一致，是ta判断关系是否安全的标准。"}
   },
   FA:{
     "我在这里":{trigger:"你最害怕的不是被拒绝，而是因为你忽冷忽热，对方放弃了等待。你需要的是稳定的存在，而不是追逐。",deep:"「我在这里」之所以有效，是因为它<strong>既没有强迫靠近，也没有推开</strong>——它只是稳定地在那里，把决定距离的主权还给你。",hear:"稳定、可预测、不施压——这三点比任何温柔的话都更有说服力。"},
-    "靠近我":{trigger:"你内心有一部分极度渴望有人主动邀请你，因为你自己很难迈出那一步。你需要的是门开着的信号。",deep:"听到「靠近我」，你的防御和依附系统会同时被激活。但如果说这句话的人是稳定的，这句话本身就成了一种示范：<strong>靠近是安全的，你可以试试。</strong>",hear:"说完之后给他时间。不要因为他没有立刻靠近就收回邀请——等待本身也是安全感的一部分。"}
+    "靠近我":{trigger:"你内心有一部分极度渴望有人主动邀请你，因为你自己很难迈出那一步。你需要的是门开着的信号。",deep:"听到「靠近我」，你的防御和依附系统会同时被激活。但如果说这句话的人是稳定的，这句话本身就成了一种示范：<strong>靠近是安全的，你可以试试。</strong>",hear:"说完之后给ta时间。不要因为ta没有立刻靠近就收回邀请——等待本身也是安全感的一部分。"}
   },
   FW:{
-    "我认可你":{trigger:"你花了大量精力证明自己值得被留下，却很少听到有人直接说：你本身就够了。",deep:"「我认可你」直接切断了那个循环——不是因为你做了什么，而是<strong>你本身就值得被认可</strong>。这句话让他可以暂时停下来，不再表演。",hear:"说出这句话时要具体——认可什么？他需要听到细节，模糊的认可容易被他的内心过滤掉。"},
-    "你可以做自己":{trigger:"你更深的疲惫不是付出太多，而是长期扮演别人期待的样子，忘了真实的自己是谁。",deep:"「你可以做自己」是一张许可证——你不需要表演，<strong>真实的你在这里是被允许存在的</strong>。对你来说，「做自己」本身充满风险，这句话回应的正是这个恐惧。",hear:"之后用行动证明它。当他第一次真的「做自己」时，你的反应决定了他下次还敢不敢。"}
+    "我认可你":{trigger:"你花了大量精力证明自己值得被留下，却很少听到有人直接说：你本身就够了。",deep:"「我认可你」直接切断了那个循环——不是因为你做了什么，而是<strong>你本身就值得被认可</strong>。这句话让ta可以暂时停下来，不再表演。",hear:"说出这句话时要具体——认可什么？ta需要听到细节，模糊的认可容易被ta的内心过滤掉。"},
+    "你可以做自己":{trigger:"你更深的疲惫不是付出太多，而是长期扮演别人期待的样子，忘了真实的自己是谁。",deep:"「你可以做自己」是一张许可证——你不需要表演，<strong>真实的你在这里是被允许存在的</strong>。对你来说，「做自己」本身充满风险，这句话回应的正是这个恐惧。",hear:"之后用行动证明它。当ta第一次真的「做自己」时，你的反应决定了ta下次还敢不敢。"}
   }
 };
 
@@ -371,92 +385,70 @@ let currentQ=0, round=1, winType=null;
 let r2Questions=[], r2Idx=0;
 const KEYS=['A','B','C','D','E'];
 
-let hist=[];
-function goBack(){
-  const last=hist.pop();
-  if(!last){ show('screen-intro'); return; }
-  if(last.r===1){ scores[last.t]-=2; currentQ--; round=1; }
-  else { wordScores[last.w]-=2; r2Idx--; }
-  renderQ();
+let ans1=[],ans2=[],ord1=[],flip2=[],n=0,notice='';
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function calcType(){
+  const sc={SE:0,AN:0,AV:0,FA:0,FW:0};
+  ans1.forEach(t=>{if(t)sc[t]++;});
+  const max=Math.max(...Object.values(sc));
+  const tops=Object.keys(sc).filter(k=>sc[k]===max);
+  if(tops.length>1){for(let i=7;i>=0;i--){if(tops.includes(ans1[i]))return ans1[i];}}
+  return tops[0];
 }
-function startQuiz(){hist=[];
-  scores={SE:0,AN:0,AV:0,FA:0,FW:0};
-  wordScores={w1:0,w2:0};
-  currentQ=0; round=1; winType=null;
+function startQuiz(){
+  ans1=Array(8).fill(null); ans2=Array(6).fill(null);
+  ord1=Q1.map(()=>shuf([0,1,2,3,4])); flip2=[];
+  winType=null; n=0; notice='';
   show('screen-quiz'); renderQ();
 }
-
-function renderQ(){
-  const total=14;
-  document.getElementById('back-btn').disabled=false;
-  if(round===1){
-    const prog=((currentQ)/total)*100;
-    document.getElementById('prog-label').textContent='第一轮 · 了解你的模式';
-    document.getElementById('prog-count').textContent=(currentQ+1)+' / 14';
-    document.getElementById('prog-fill').style.width=prog+'%';
-    const q=Q1[currentQ];
-    document.getElementById('q-phase').textContent='Q'+(currentQ+1);
-    document.getElementById('q-text').textContent=q.text;
-    const wrap=document.getElementById('opts-wrap');
-    wrap.className='opts'; wrap.innerHTML='';
-    q.opts.forEach((o,i)=>{
-      const b=document.createElement('button');
-      b.className='opt';
-      b.innerHTML=`<span class="opt-key">${KEYS[i]}</span><span class="opt-text">${o.text}</span>`;
-      b.onclick=()=>pickR1(o.type,b);
-      wrap.appendChild(b);
-    });
-  } else {
-    const base=8;
-    const prog=((base+r2Idx)/total)*100;
-    document.getElementById('prog-label').textContent='第二轮 · 找到你的安全词';
-    document.getElementById('prog-count').textContent=(base+r2Idx+1)+' / 14';
-    document.getElementById('prog-fill').style.width=prog+'%';
-    const q=r2Questions[r2Idx];
-    document.getElementById('q-phase').textContent='Q'+(base+r2Idx+1);
-    document.getElementById('q-text').textContent=q.text;
-    const wrap=document.getElementById('opts-wrap');
-    wrap.className='opts opts-2'; wrap.innerHTML='';
-    [{text:q.a,w:'w1'},{text:q.b,w:'w2'}].forEach((o,i)=>{
-      const b=document.createElement('button');
-      b.className='opt';
-      b.innerHTML=`<span class="opt-key">${KEYS[i]}</span><span class="opt-text">${o.text}</span>`;
-      b.onclick=()=>pickR2(o.w,b);
-      wrap.appendChild(b);
-    });
+function enterRound2(){
+  const t=calcType();
+  if(t!==winType){winType=t;ans2=Array(6).fill(null);flip2=Array.from({length:6},()=>Math.random()<.5);}
+}
+function go(d){
+  notice='';
+  if(n+d<0){show('screen-intro');return;}
+  if(d>0&&n===7){
+    const miss=ans1.findIndex(x=>!x);
+    if(miss>=0){n=miss;notice='这一题还没选，先选一个再继续';renderQ();return;}
+    enterRound2();
   }
+  if(d>0&&n===13){finish();return;}
+  n+=d; renderQ();
 }
-
-function pickR1(type,btn){
-  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  scores[type]+=2; hist.push({r:1,t:type}); document.getElementById('back-btn').disabled=true;
-  setTimeout(()=>{
-    currentQ++;
-    if(currentQ<Q1.length){ renderQ(); }
-    else { startRound2(); }
-  },300);
+function finish(){
+  const miss=ans2.findIndex(x=>!x);
+  if(miss>=0){n=8+miss;notice='这一题还没选，选完就能看结果了';renderQ();return;}
+  wordScores={w1:ans2.filter(x=>x==='w1').length*2,w2:ans2.filter(x=>x==='w2').length*2};
+  showResult();
 }
-
-function startRound2(){
-  let max=0;
-  Object.entries(scores).forEach(([k,v])=>{ if(v>max){max=v;winType=k;} });
-  round=2; wordScores={w1:0,w2:0};
-  r2Questions=Q2[winType].questions; r2Idx=0;
-  renderQ();
+function pick(v){
+  if(n<8) ans1[n]=v; else ans2[n-8]=v;
+  notice=''; renderQ();
 }
-
-function pickR2(w,btn){
-  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  wordScores[w]+=2; hist.push({r:2,w:w}); document.getElementById('back-btn').disabled=true;
-  setTimeout(()=>{
-    r2Idx++;
-    if(r2Idx<r2Questions.length){ renderQ(); }
-    else { showResult(); }
-  },300);
+function renderQ(){
+  const r1=n<8;
+  document.getElementById('prog-label').textContent=r1?'第一部分 · 你在关系里的样子':'第二部分 · 找到你的安全词';
+  document.getElementById('prog-count').textContent=(n+1)+' / 14';
+  document.getElementById('prog-fill').style.width=((ans1.filter(Boolean).length+ans2.filter(Boolean).length)/14*100)+'%';
+  document.getElementById('q-phase').textContent='Q'+(n+1);
+  const wrap=document.getElementById('opts-wrap');
+  wrap.innerHTML=''; wrap.className=r1?'opts':'opts opts-2';
+  let q,items,cur;
+  if(r1){q=Q1[n];items=ord1[n].map(i=>({text:q.opts[i].text,v:q.opts[i].type}));cur=ans1[n];}
+  else{const k=n-8;q=Q2[winType].questions[k];items=[{text:q.a,v:'w1'},{text:q.b,v:'w2'}];if(flip2[k])items.reverse();cur=ans2[k];}
+  document.getElementById('q-text').textContent=q.text;
+  items.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(cur===o.v?' selected':'');
+    b.innerHTML=`<span class="opt-key">${KEYS[i]}</span><span class="opt-text">${o.text}</span>`;
+    b.onclick=()=>pick(o.v);
+    wrap.appendChild(b);
+  });
+  document.getElementById('back-btn').textContent=n===0?'← 返回':'← 上一题';
+  document.getElementById('next-btn').textContent=n===13?'查看结果':'下一题 →';
+  document.getElementById('q-notice').textContent=notice;
 }
-
 function showResult(){
   const t=TYPES[winType];
   const wdata=Q2[winType];
